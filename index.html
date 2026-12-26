@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FADEWAX.TR | Hair & Grooming Styling Essentials</title>
+  <meta name="description" content="FADEWAX.TR — Berberler ve gençler için profesyonel saç şekillendirme ürünleri. 5'li tarak seti, mat styling wax ve daha fazlası." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090a0c;
+      --bg-soft: #111316;
+      --card: #15181c;
+      --emerald: #12b886;
+      --emerald-dark: #0b8f68;
+      --gold: #d9b45b;
+      --gold-light: #f1d48a;
+      --white: #f6f7f8;
+      --muted: #9aa3ad;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 6%;
+      background: rgba(9,10,12,0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-text strong {
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      font-weight: 800;
+    }
+    .brand-text span {
+      font-size: 0.62rem;
+      letter-spacing: 1.8px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover { color: var(--emerald); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      transition: 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(18,184,134,0.28);
+    }
+    .btn-emerald:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(18,184,134,0.4); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0b0b0b;
+    }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--white);
+      background: transparent;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      padding: 130px 6% 70px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 50px;
+      position: relative;
+      background:
+        radial-gradient(circle at 75% 35%, rgba(18,184,134,0.18), transparent 38%),
+        radial-gradient(circle at 15% 80%, rgba(217,180,91,0.12), transparent 35%);
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid rgba(18,184,134,0.45);
+      border-radius: 999px;
+      color: var(--emerald);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      background: rgba(18,184,134,0.08);
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.4rem, 7vw, 6.4rem);
+      line-height: 0.92;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--emerald), var(--gold));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 32px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .logo-showcase {
+      width: min(440px, 90%);
+      aspect-ratio: 1/1;
+      border-radius: 50%;
+      padding: 12px;
+      background: linear-gradient(145deg, rgba(217,180,91,0.35), rgba(18,184,134,0.25));
+      box-shadow: 0 30px 80px rgba(0,0,0,0.65), 0 0 80px rgba(18,184,134,0.18);
+      animation: float 5s ease-in-out infinite;
+    }
+    .logo-showcase img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0d0e10;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* SECTION COMMON */
+    section { padding: 90px 6%; }
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 55px;
+    }
+    .section-tag {
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .section-head h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+    .section-head p { color: var(--muted); }
+
+    /* FEATURES */
+    .features {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px 26px;
+      transition: 0.25s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(18,184,134,0.5);
+    }
+    .feature-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(18,184,134,0.12);
+      color: var(--emerald);
+      font-size: 1.3rem;
+      margin-bottom: 18px;
+    }
+    .feature-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .feature-card p { color: var(--muted); font-size: 0.9rem; }
+
+    /* PRODUCTS */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(217,180,91,0.5);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .product-img-wrap {
+      background: #f3f4f2;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 14px;
+    }
+    .product-body {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .product-badge {
+      align-self: flex-start;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(217,180,91,0.14);
+      color: var(--gold);
+      border: 1px solid rgba(217,180,91,0.3);
+    }
+    .product-body h3 {
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+    }
+    .product-body p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex: 1;
+    }
+    .product-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .product-actions .btn { flex: 1; padding: 11px 14px; font-size: 0.78rem; }
+
+    /* BARBER CTA */
+    .barber-cta {
+      margin: 0 6% 90px;
+      padding: 55px 6%;
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(18,184,134,0.16), rgba(217,180,91,0.09)),
+        var(--bg-soft);
+      border: 1px solid rgba(18,184,134,0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .barber-cta h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+    .barber-cta p { color: var(--muted); max-width: 560px; }
+
+    /* FOOTER */
+    footer {
+      padding: 45px 6%;
+      border-top: 1px solid var(--border);
+      background: #070809;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 14px;
+    }
+    .footer-socials a {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      color: var(--white);
+      transition: 0.2s;
+    }
+    .footer-socials a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 120px; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .features-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="#" class="brand">
+      <img src="logo.png" alt="FADEWAX.TR Logo" />
+      <div class="brand-text">
+        <strong>FADEWAX.TR</strong>
+        <span>Hair & Grooming Essentials</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#urunler">Ürünler</a>
+      <a href="#neden-biz">Neden FadeWax?</a>
+      <a href="#berberler">Berberler İçin</a>
+      <a href="https://www.instagram.com/fadewax.tr?hvrq=aGFmYWY1bWplMTFy" target="_blank">Instagram</a>
+    </nav>
+    <a class="btn btn-emerald" href="https://www.instagram.com/fadewax.tr?hvrq=aGFmYWY1bWplMTFy" target="_blank">Sipariş / DM</a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="hero-kicker">★ Profesyonel Barber Ekipmanı</span>
+      <h1>KESKİN STİL.<br><span>GÜÇLÜ TUTUŞ.</span></h1>
+      <p>FADEWAX.TR; berberler ve stil sahibi gençler için tasarlanmış profesyonel tarak setleri ve mat bitişli güçlü styling wax ürünlerini sunar.</p>
+      <div class="hero-actions">
+        <a class="btn btn-emerald" href="#urunler">Ürünleri Keşfet</a>
+        <a class="btn btn-outline" href="https://www.instagram.com/fadewax.tr?hvrq=aGFmYWY1bWplMTFy" target="_blank">Instagram'da Bizi Takip Et</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="logo-showcase">
+        <img src="logo.png" alt="FADEWAX.TR Premium Logo" />
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="neden-biz">
+    <div class="section-head">
+      <span class="section-tag">FadeWax Standardı</span>
+      <h2>NEDEN FADEWAX.TR?</h2>
+      <p>Berber tezgahından günlük kullanıma kadar yüksek performans ve premium görünüm.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">✂</div>
+        <h3>Profesyonel Tasarım</h3>
+        <p>Saç şekillendirme, fade ve günlük bakım için ergonomik, hassas ve kontrol edilebilir yapı.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Güçlü & Dayanıklı</h3>
+        <p>Yüksek kaliteli malzeme ve güçlü tutuş formülü ile uzun ömürlü, güvenilir kullanım.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✦</div>
+        <h3>Mat & Doğal Görünüm</h3>
+        <p>Parlama yapmayan mat bitiş; doğal, temiz ve modern bir saç görünümü sağlar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="urunler">
+    <div class="section-head">
+      <span class="section-tag">Koleksiyon</span>
+      <h2>ÖNE ÇIKAN ÜRÜNLER</h2>
+      <p>Berberlerin ve gençlerin favorisi; stok durumu ve toptan fiyat için Instagram’dan DM atın.</p>
+    </div>
+    <div class="products-grid">
+      <!-- Product 1 -->
+      <article class="product-card">
+        <div class="product-img-wrap">
+          <img src="tarak-seti.jpg" alt="Profesyonel 5'li Tarak Seti" />
+        </div>
+        <div class="product-body">
+          <span class="product-badge">5'li Set</span>
+          <h3>Profesyonel 5’li Tarak Seti</h3>
+          <p>Saç şekillendirme ve bakım için ideal; dayanıklı malzeme, farklı tarak modelleriyle tüm ihtiyaçlara uygun.</p>
+          <div class="product-actions">
+            <a class="btn btn-emerald" href="https://www.instagram.com/fadewax.tr?hvrq=aGFmYWY1bWplMTFy" target="_blank">Sipariş Ver</a>
+            <a class="btn btn-outline" href="https://www.instagram.com/fadewax.tr?hvrq=aGFmYWY1bWplMTFy" target="_blank">Detay / DM</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 2 -->
+      <article class="product-card">
+        <div class="product-img-wrap">
+          <img src="wax.jpg" alt="Matte Styling Wax Strong Hold 100ml" />
+        </div>
+        <div class="product-body">
+          <span class="product-badge">100 ml • Strong Hold</span>
+          <h3>Matte Styling Wax</h3>
+          <p>Güçlü tutuş, doğal ve mat görünüm. Gün boyu şeklini koruyan profesyonel styling wax.</p>
+          <div class="product-actions">
+            <a class="btn btn-emerald" href="https://www.instagram.com/fadewax.tr?hvrq=aGFmYWY1bWplMTFy" target="_blank">Sipariş Ver</a>
+            <a class="btn btn-outline" href="https://www.instagram.com/fadewax.tr?hvrq=aGFmYWY1bWplMTFy" target="_blank">Detay / DM</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- BARBER CTA -->
+  <div class="barber-cta" id="berberler">
+    <div>
+      <span class="section-tag">Toptan & İş Birliği</span>
+      <h2>BERBER MİSİN? TOPTAN TEDARİK EDELİM.</h2>
+      <p>Salonunuz için özel toptan fiyatlar, hızlı sevkiyat ve ürün danışmanlığı için Instagram üzerinden bize ulaşın.</p>
+    </div>
+    <div>
+      <a class="btn btn-gold" href="https://www.instagram.com/fadewax.tr?hvrq=aGFmYWY1bWplMTFy" target="_blank">Toptan Fiyat Al</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <strong>FADEWAX.TR</strong> — Hair & Grooming Styling Essentials © 2026
+    </div>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/fadewax.tr?hvrq=aGFmYWY1bWplMTFy" target="_blank" aria-label="Instagram">IG</a>
+    </div>
+  </footer>
+
+</body>
+</html>
